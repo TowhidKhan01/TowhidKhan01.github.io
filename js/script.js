@@ -63,7 +63,7 @@ var S={
   education:[["logo","Institution logo","image"],["title","Qualification"],["org","Institution"],["dates","Dates"],["detail","Details","textarea"]],
   credentials:[["title","Title"],["detail","Status or detail"]],
   resumes:[["label","Name","text","e.g. IT Technician CV"],["updated","Updated","text","e.g. Dec 2026"],["file","PDF file","pdf"]],
-  story:[["year","Year (shown on the signpost)"],["place","Place"],["title","Chapter title"],["text","What happened","textarea"],["scene","Scene","text","One of: study, code, flight, shifts, car, campus, energy, next"]]
+  story:[["year","Year (shown on the signpost)"],["place","Place"],["title","Chapter title"],["text","What happened","textarea"],["scene","Scene","text","One of: study, code, flight, shifts, car, campus, energy, next"],["outfit","Outfit (optional)","text","Leave empty to match the scene, or one of: hoodie, dev, travel, hivis, polo, gown, headset, suit"],["logo","Logo (optional). Logos you add to Work and Education show up here automatically","image"]]
 };
 var META={facts:["Quick facts","v"],stats:["Highlights","v"],skills:["Skill areas","group"],projects:["Projects","title"],experience:["Work","role"],education:["Education","title"],credentials:["Qualifications","title"],resumes:["Resumes","label"],story:["Story chapters","title"]};
 
@@ -364,17 +364,39 @@ function farPath(n){
 function cloudsSvg(n){var r=rng(3),o="",end=n*SW*.6+SW;for(var x=40;x<end;x+=180+r()*160){var y=50+r()*70,s=.7+r()*.6;o+='<g transform="translate('+x.toFixed(0)+' '+y.toFixed(0)+') scale('+s.toFixed(2)+')"><circle cx="0" cy="0" r="16"/><circle cx="20" cy="-8" r="20"/><circle cx="42" cy="0" r="15"/><rect x="0" y="0" width="42" height="15"/></g>';}return o;}
 function starsSvg(){var r=rng(11),o="";for(var i=0;i<40;i++)o+='<circle cx="'+(r()*800).toFixed(0)+'" cy="'+(r()*170).toFixed(0)+'" r="'+(r()<.2?1.8:1.1)+'"/>';return o;}
 var CHAR='<g class="ch-face"><g class="ch-bob">'+
-  '<rect class="ch-pack" x="-24" y="-80" width="14" height="32" rx="6"/>'+
+  '<rect class="acc acc-pack ch-pack" x="-24" y="-80" width="14" height="32" rx="6"/>'+
   '<g class="ch-leg l"><rect class="ch-pants" x="-8" y="-42" width="9" height="38" rx="4"/><ellipse class="ch-shoe" cx="-1" cy="-3" rx="8" ry="4"/></g>'+
   '<g class="ch-leg r"><rect class="ch-pants" x="-2" y="-42" width="9" height="38" rx="4"/><ellipse class="ch-shoe" cx="5" cy="-3" rx="8" ry="4"/></g>'+
   '<g class="ch-arm b"><rect class="ch-sleeve2" x="-4" y="-78" width="8" height="34" rx="4"/></g>'+
-  '<rect class="ch-hood" x="-16" y="-84" width="32" height="48" rx="13"/><path class="ch-zip" d="M6 -80v40"/>'+
+  '<rect class="ch-hood" x="-16" y="-84" width="32" height="48" rx="13"/>'+
+  '<g class="acc acc-gown"><rect class="ch-top" x="-18" y="-84" width="36" height="66" rx="12"/><path class="g-sash" d="M-6 -84L2 -58 10 -84"/></g>'+
+  '<g class="acc acc-vest"><rect class="v-body" x="-16" y="-84" width="32" height="48" rx="13"/><path class="ch-top" d="M-1 -84L4 -70 9 -84Z"/><rect class="v-strip" x="-16" y="-66" width="32" height="4"/><rect class="v-strip" x="-16" y="-54" width="32" height="4"/></g>'+
+  '<g class="acc acc-suit"><path class="w-fill" d="M-2 -84L4 -62 10 -84Z"/><path class="t-fill" d="M4 -80L2 -68 4 -63 6 -68Z"/><path class="lapel" d="M-2 -84L4 -62M10 -84L4 -62"/></g>'+
+  '<path class="acc acc-zip ch-zip" d="M6 -80v40"/>'+
+  '<g class="acc acc-collar"><path class="w-fill" d="M-5 -85L0 -77 3 -85ZM5 -85L8 -77 13 -85Z"/></g>'+
+  '<g class="acc acc-lanyard"><path class="lny" d="M-2 -82L4 -66 10 -82"/><rect class="w-fill" x="0" y="-67" width="9" height="12" rx="2"/><rect class="t-fill" x="0" y="-67" width="9" height="3" rx="1"/></g>'+
+  '<g class="acc acc-phones"><path class="dk" d="M-7 -86q9 9 19 0"/><circle class="dk-f" cx="-7" cy="-85" r="3.5"/><circle class="dk-f" cx="12" cy="-85" r="3.5"/></g>'+
   '<rect class="ch-skin" x="-4" y="-90" width="8" height="8"/>'+
   '<circle class="ch-skin" cx="2" cy="-104" r="17"/>'+
   '<path class="ch-hair" d="M-15 -104a17 17 0 0 1 33-5q-8-4-17-1-3 6-10 6-2 3-3 9z"/>'+
+  '<g class="acc acc-beanie"><path class="bn" d="M-16 -110a18 18 0 0 1 36 0z"/><rect class="bn2" x="-17" y="-113" width="38" height="7" rx="3.5"/><circle class="bn2" cx="2" cy="-128" r="4.5"/></g>'+
   '<g class="ch-eye"><ellipse cx="10" cy="-104" rx="2.2" ry="2.6"/></g><path class="ch-smile" d="M8 -96q4 3 8 -1"/>'+
+  '<g class="acc acc-glasses"><rect class="dk" x="5" y="-109" width="11" height="9" rx="3"/><path class="dk" d="M5 -106h-6"/></g>'+
+  '<g class="acc acc-headset"><path class="dk" d="M-4 -107C-2 -125 13 -126 16 -117"/><ellipse class="dk-f" cx="-3" cy="-103" rx="4" ry="5.5"/><path class="dk thin" d="M-1 -99Q4 -92 12 -94"/><circle class="t-fill" cx="12.5" cy="-94" r="2.2"/></g>'+
   '<g class="ch-arm f"><rect class="ch-sleeve" x="-4" y="-78" width="8" height="34" rx="4"/><circle class="ch-skin" cx="0" cy="-43" r="4.5"/></g>'+
   '</g></g>';
+var OUTFITS={study:"hoodie",code:"dev",flight:"travel",shifts:"hivis",car:"polo",campus:"gown",energy:"headset",next:"suit"};
+var OUTFIT_LIST=["hoodie","dev","travel","hivis","polo","gown","headset","suit"];
+function outfitOf(i){var c=(state.story||[])[i]||{},o=String(c.outfit||"").trim().toLowerCase();return OUTFIT_LIST.indexOf(o)>=0?o:(OUTFITS[sceneOf(i)]||"hoodie");}
+function orgKey(o){return String(o||"").split(",")[0].replace(/\b(pty|ltd|limited|inc|supermarket)\b\.?/gi,"").replace(/\s+/g," ").trim().toLowerCase();}
+function chapterLogos(c){
+  if(blob(c.logo))return [{src:blob(c.logo),alt:(c.place||c.title||"")+" logo"}];
+  var hay=[c.text,c.place,c.title].join(" ").toLowerCase(),out=[],seen={};
+  state.experience.concat(state.education).forEach(function(x){var u=blob(x.logo),k=orgKey(x.org);if(u&&k&&!seen[u]&&hay.indexOf(k)>=0){seen[u]=1;out.push({src:u,alt:x.org+" logo"});}});
+  return out.slice(0,3);
+}
+function setOutfit(i,fx){var e=story.el;if(!e)return;var o=outfitOf(i);if(e.chr.getAttribute("data-outfit")===o)return;e.chr.setAttribute("data-outfit",o);
+  if(fx&&!reduce){e.chr.classList.remove("poof");void e.chr.getBoundingClientRect();e.chr.classList.add("poof");}}
 function storySvg(ch){
   var n=ch.length,near="";
   ch.forEach(function(c,i){var sc=String(c.scene||"").trim().toLowerCase();
@@ -385,7 +407,7 @@ function storySvg(ch){
     '<g class="st-clouds" id="st-clouds">'+cloudsSvg(n)+'</g>'+
     '<path class="st-far" id="st-far" d="'+farPath(n)+'"/>'+
     '<g id="st-near"><rect class="st-ground" x="-800" y="300" width="'+(n*SW+1600)+'" height="80"/><path class="st-edge" d="M-800 300H'+(n*SW+800)+'"/><path class="st-road" d="M-800 330H'+(n*SW+800)+'"/>'+near+'</g>'+
-    '<g class="st-char" transform="translate(300 300)"><ellipse class="ch-shadow" cx="2" cy="1" rx="22" ry="4"/>'+CHAR+'</g></svg>';
+    '<g class="st-char" transform="translate(300 300)"><ellipse class="ch-shadow" cx="2" cy="1" rx="22" ry="4"/>'+CHAR+'<g class="st-poof"><circle cx="-30" cy="-110" r="4"/><circle cx="32" cy="-120" r="3"/><circle cx="-34" cy="-60" r="3"/><circle cx="36" cy="-70" r="4"/><circle cx="0" cy="-140" r="3"/><circle cx="-18" cy="-20" r="3"/><circle cx="24" cy="-24" r="3"/></g></g></svg>';
 }
 function storySec(){
   var ch=state.story||[];
@@ -394,7 +416,8 @@ function storySec(){
   story.i=Math.max(0,Math.min(story.i,ch.length-1));story.x=story.i*SW;
   var stage=h("div",{class:"stage"+(NIGHT[sceneOf(story.i)]?" night":""),tabindex:"0","aria-label":"Story scene. Use the left and right arrow keys to change chapter.",html:storySvg(ch)});
   var bubble=h("div",{class:"st-bubble","aria-hidden":"true"}),badge=h("div",{class:"st-badge","aria-hidden":"true"});
-  stage.append(bubble,badge);
+  var logos=h("div",{class:"st-logos"});
+  stage.append(bubble,badge,logos);
   var cap=h("div",{class:"st-cap","aria-live":"polite"});
   var prev=h("button",{class:"btn ghost sm",type:"button",onclick:function(){storyGo(story.i-1,true);}},"‹ Back");
   var next=h("button",{class:"btn ghost sm",type:"button",onclick:function(){storyGo(story.i+1,true);}},"Next ›");
@@ -404,7 +427,8 @@ function storySec(){
   var sx=null;
   stage.addEventListener("pointerdown",function(e){sx=e.clientX;});
   stage.addEventListener("pointerup",function(e){if(sx==null)return;var dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40)storyGo(story.i+(dx<0?1:-1),true);});
-  story.el={stage:stage,bubble:bubble,badge:badge,cap:cap,prev:prev,next:next,play:play,dots:dots,near:stage.querySelector("#st-near"),far:stage.querySelector("#st-far"),clouds:stage.querySelector("#st-clouds"),face:stage.querySelector(".ch-face"),chr:stage.querySelector(".st-char")};
+  story.el={stage:stage,bubble:bubble,badge:badge,cap:cap,prev:prev,next:next,play:play,dots:dots,near:stage.querySelector("#st-near"),far:stage.querySelector("#st-far"),clouds:stage.querySelector("#st-clouds"),face:stage.querySelector(".ch-face"),chr:stage.querySelector(".st-char"),logos:logos};
+  setOutfit(story.i,false);
   storyUI();applyX(story.x);
   return h("section",{class:"wrap sec",id:"story"},head,
     h("div",{class:"story rv"},stage,h("div",{class:"st-ui"},cap,h("div",{class:"st-ctl"},prev,play,next,dots))),
@@ -414,6 +438,9 @@ function storyUI(){
   var e=story.el;if(!e)return;var ch=state.story,c=ch[story.i]||{},last=story.i===ch.length-1;
   e.bubble.textContent=c.title||"";e.bubble.classList.remove("pop");void e.bubble.offsetWidth;e.bubble.classList.add("pop");
   e.badge.textContent="Chapter "+(story.i+1)+" / "+ch.length;
+  var lg=chapterLogos(c);
+  rc(e.logos,lg.length?lg.map(function(l){return h("span",{class:"st-logo"},h("img",{src:l.src,alt:l.alt}));}):(editing?h("span",{class:"st-logo ph"},"Logo goes here"):null));
+  e.logos.classList.remove("pop");void e.logos.offsetWidth;e.logos.classList.add("pop");
   var p=state.profile,wa=waLink("Hi "+first()+", I saw your portfolio and would like to talk about a role.");
   rc(e.cap,h("div",{class:"when",text:[c.year,c.place].filter(Boolean).join(" · ")}),h("h3",{text:c.title||""}),h("p",{text:c.text||""}),
     sceneOf(story.i)==="next"?h("div",{class:"idea-cta"},wa?h("a",{class:"btn primary sm",href:wa,target:"_blank",rel:"noopener"},icon("chat"),"Text me"):null,
@@ -432,11 +459,11 @@ function storyGo(i,user){
   var from=story.x,to=i*SW;story.i=i;storyUI();
   var night=!!NIGHT[sceneOf(i)];
   cancelAnimationFrame(story.raf);story.raf=0;
-  if(reduce||from===to){applyX(to);e.stage.classList.toggle("night",night);e.chr.classList.remove("walking");return;}
+  if(reduce||from===to){applyX(to);e.stage.classList.toggle("night",night);setOutfit(i,from!==to);e.chr.classList.remove("walking");return;}
   e.face.style.transform=to<from?"scaleX(-1)":"";e.chr.classList.add("walking");
   var dur=Math.min(2600,900+Math.abs(to-from)*.6),t0=null,flipped=false;
   function step(t){if(t0==null)t0=t;var k=Math.min(1,(t-t0)/dur),ez=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;applyX(from+(to-from)*ez);
-    if(!flipped&&k>.5){e.stage.classList.toggle("night",night);flipped=true;}
+    if(!flipped&&k>.5){e.stage.classList.toggle("night",night);setOutfit(i,true);flipped=true;}
     if(k<1)story.raf=requestAnimationFrame(step);else{story.raf=0;e.chr.classList.remove("walking");e.face.style.transform="";}}
   story.raf=requestAnimationFrame(step);
 }
