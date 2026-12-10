@@ -158,7 +158,7 @@ window.PORTFOLIO_DATA = {
       "dates": "2026 – Present",
       "points": "Troubleshoot Aurora Plus login, password, MFA and account access issues\nRecord and escalate technical incidents through Jira\nVerify customer identities through the Admin Portal in line with privacy requirements\nCoordinate work with Teams, Outlook, SharePoint and a Power Apps job tracker",
       "skills": "Application troubleshooting, User access, Jira, Microsoft 365",
-      "logo": ""
+      "logo": "images/aurora-energy.png"
     },
     {
       "id": "e2",
@@ -178,11 +178,11 @@ window.PORTFOLIO_DATA = {
       "dates": "2023 – 2026",
       "points": "Coordinated team members and daily operations in a fast-paced environment\nAllocated tasks and managed competing priorities during busy shifts",
       "skills": "Leadership, Prioritisation",
-      "logo": ""
+      "logo": "images/mcdonalds.png"
     },
     {
       "id": "e5",
-      "logo": "",
+      "logo": "images/woolworths.png",
       "role": "Assistant Nightfill Manager",
       "org": "Woolworths Supermarket",
       "place": "Bridgewater, TAS",
@@ -202,7 +202,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       "id": "e6",
-      "logo": "",
+      "logo": "images/brac-university.png",
       "role": "Student Tutor & Mentor",
       "org": "BRAC University",
       "place": "Dhaka, Bangladesh",
@@ -218,7 +218,8 @@ window.PORTFOLIO_DATA = {
       "org": "University of Tasmania",
       "dates": "2023 – 2025",
       "detail": "GPA 6.31 / 7.00 · Roll of Excellence\nSoftware engineering, cybersecurity, data management, AI, machine learning and SQL.",
-      "logo": ""
+      "logo": "images/utas.png",
+      "photo": "images/graduation.jpg"
     },
     {
       "id": "d2",
@@ -226,7 +227,7 @@ window.PORTFOLIO_DATA = {
       "org": "BRAC University, Dhaka",
       "dates": "2018 – 2023",
       "detail": "Computer networks, operating systems, data structures and algorithms, databases and software engineering.",
-      "logo": ""
+      "logo": "images/brac-university.png"
     }
   ],
   "credentials": [

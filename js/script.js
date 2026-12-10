@@ -60,10 +60,10 @@ var S={
   skills:[["short","Short label (on the node)"],["group","Group name"],["items","Skills","textarea","Separate with commas"]],
   projects:[["title","Project title"],["year","Context or year","text","e.g. 2026 · Personal project"],["summary","Description","textarea"],["tags","Tags","text","Separate with commas, e.g. Python, Azure"],["link","Live link","url","Must start with https://"],["repo","Code link","url","Must start with https://"],["image","Cover image (optional; a pattern is drawn if empty)","image"],["video","Demo video (optional, MP4 or WebM, plays in the project details)","video"]],
   experience:[["logo","Company logo","image"],["role","Role"],["org","Organisation"],["place","Location"],["dates","Dates"],["points","Highlights","textarea","One per line"],["skills","Skills","text","Separate with commas"]],
-  education:[["logo","Institution logo","image"],["title","Qualification"],["org","Institution"],["dates","Dates"],["detail","Details","textarea"]],
+  education:[["logo","Institution logo","image"],["photo","Photo (optional, e.g. graduation day)","image"],["title","Qualification"],["org","Institution"],["dates","Dates"],["detail","Details","textarea"]],
   credentials:[["title","Title"],["detail","Status or detail"]],
   resumes:[["label","Name","text","e.g. IT Technician CV"],["updated","Updated","text","e.g. Dec 2026"],["file","PDF file","pdf"]],
-  story:[["year","Year (shown on the signpost)"],["place","Place"],["title","Chapter title"],["text","What happened","textarea"],["scene","Scene","text","One of: study, code, flight, shifts, car, campus, energy, next"],["outfit","Outfit (optional)","text","Leave empty to match the scene, or one of: hoodie, dev, travel, hivis, polo, gown, headset, suit"],["logo","Logo (optional). Logos you add to Work and Education show up here automatically","image"]]
+  story:[["year","Year (shown on the signpost)"],["place","Place"],["title","Chapter title"],["text","What happened","textarea"],["scene","Scene","text","One of: study, code, flight, shifts, car, campus, energy, next"],["outfit","Outfit (optional)","text","Leave empty to match the scene, or one of: hoodie, dev, travel, hivis, polo, gown, headset, suit"],["logo","Logo (optional). Logos you add to Work and Education show up here automatically","image"],["photo","Photo (optional). A graduation photo added in Education shows on that chapter automatically","image"]]
 };
 var META={facts:["Quick facts","v"],stats:["Highlights","v"],skills:["Skill areas","group"],projects:["Projects","title"],experience:["Work","role"],education:["Education","title"],credentials:["Qualifications","title"],resumes:["Resumes","label"],story:["Story chapters","title"]};
 
@@ -155,7 +155,8 @@ function stopCycle(){if(cycleTimer){clearInterval(cycleTimer);cycleTimer=null;}}
 function spotlight(){
   var now=state.experience[0],m=state.education[0],b=state.education[1];
   function logo(x){var u=blob(x.logo);return u?h("img",{class:"spot-logo",src:u,alt:x.org+" logo"}):h("span",{class:"spot-logo ph","aria-hidden":"true",text:initials(x.org)});}
-  function card(x,cls,tag,title,sub,live){return h("article",{class:"spot-card rv "+cls},
+  function card(x,cls,tag,title,sub,live){var ph=blob(x.photo);return h("article",{class:"spot-card rv "+cls+(ph?" has-photo":"")},
+    ph?h("div",{class:"spot-photo"},h("img",{src:ph,alt:"Graduation day, "+x.org,loading:"lazy"})):null,
     h("div",{class:"spot-top"},logo(x),h("span",{class:"spot-tag"},live?h("i"):null,tag)),
     h("div",null,h("h3",{text:title}),h("div",{class:"org",text:x.org})),
     sub?h("p",{text:sub}):null);}
@@ -240,7 +241,7 @@ function journey(){
       hasBody?h("span",{class:"chev",html:I.chev}):h("span"));
     var body=open?h("div",{class:"t-body fade-in",id:bodyId},
       tab==="work"?[lines(x.points).length?h("ul",null,lines(x.points).map(function(l){return h("li",{text:l});})):null,
-        h("div",{class:"chips"},list(x.skills).map(function(s){return h("span",{class:"chip",text:s});}))]:h("p",{text:x.detail})):null;
+        h("div",{class:"chips"},list(x.skills).map(function(s){return h("span",{class:"chip",text:s});}))]:[h("p",{text:x.detail}),blob(x.photo)?h("img",{class:"t-photo",src:blob(x.photo),alt:"Graduation day, "+x.org,loading:"lazy"}):null]):null;
     return h("li",{class:"t-item rv"},h("div",{class:"t-card"},head,body));
   }
   return h("section",{class:"wrap sec",id:"journey"},
@@ -395,6 +396,12 @@ function chapterLogos(c){
   state.experience.concat(state.education).forEach(function(x){var u=blob(x.logo),k=orgKey(x.org);if(u&&k&&!seen[u]&&hay.indexOf(k)>=0){seen[u]=1;out.push({src:u,alt:x.org+" logo"});}});
   return out.slice(0,3);
 }
+function chapterPhoto(c){
+  if(blob(c.photo))return {src:blob(c.photo),alt:c.title||""};
+  var hay=[c.place,c.title].join(" ").toLowerCase(),r=null;
+  state.education.concat(state.experience).forEach(function(x){var u=blob(x.photo),k=orgKey(x.org);if(!r&&u&&k&&hay.indexOf(k)>=0)r={src:u,alt:"Graduation day, "+x.org};});
+  return r;
+}
 function setOutfit(i,fx){var e=story.el;if(!e)return;var o=outfitOf(i);if(e.chr.getAttribute("data-outfit")===o)return;e.chr.setAttribute("data-outfit",o);
   if(fx&&!reduce){e.chr.classList.remove("poof");void e.chr.getBoundingClientRect();e.chr.classList.add("poof");}}
 function storySvg(ch){
@@ -416,8 +423,8 @@ function storySec(){
   story.i=Math.max(0,Math.min(story.i,ch.length-1));story.x=story.i*SW;
   var stage=h("div",{class:"stage"+(NIGHT[sceneOf(story.i)]?" night":""),tabindex:"0","aria-label":"Story scene. Use the left and right arrow keys to change chapter.",html:storySvg(ch)});
   var bubble=h("div",{class:"st-bubble","aria-hidden":"true"}),badge=h("div",{class:"st-badge","aria-hidden":"true"});
-  var logos=h("div",{class:"st-logos"});
-  stage.append(bubble,badge,logos);
+  var logos=h("div",{class:"st-logos"}),photoEl=h("div",{class:"st-photo"});
+  stage.append(bubble,badge,logos,photoEl);
   var cap=h("div",{class:"st-cap","aria-live":"polite"});
   var prev=h("button",{class:"btn ghost sm",type:"button",onclick:function(){storyGo(story.i-1,true);}},"‹ Back");
   var next=h("button",{class:"btn ghost sm",type:"button",onclick:function(){storyGo(story.i+1,true);}},"Next ›");
@@ -427,7 +434,7 @@ function storySec(){
   var sx=null;
   stage.addEventListener("pointerdown",function(e){sx=e.clientX;});
   stage.addEventListener("pointerup",function(e){if(sx==null)return;var dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40)storyGo(story.i+(dx<0?1:-1),true);});
-  story.el={stage:stage,bubble:bubble,badge:badge,cap:cap,prev:prev,next:next,play:play,dots:dots,near:stage.querySelector("#st-near"),far:stage.querySelector("#st-far"),clouds:stage.querySelector("#st-clouds"),face:stage.querySelector(".ch-face"),chr:stage.querySelector(".st-char"),logos:logos};
+  story.el={stage:stage,bubble:bubble,badge:badge,cap:cap,prev:prev,next:next,play:play,dots:dots,near:stage.querySelector("#st-near"),far:stage.querySelector("#st-far"),clouds:stage.querySelector("#st-clouds"),face:stage.querySelector(".ch-face"),chr:stage.querySelector(".st-char"),logos:logos,photo:photoEl};
   setOutfit(story.i,false);
   storyUI();applyX(story.x);
   return h("section",{class:"wrap sec",id:"story"},head,
@@ -441,6 +448,8 @@ function storyUI(){
   var lg=chapterLogos(c);
   rc(e.logos,lg.length?lg.map(function(l){return h("span",{class:"st-logo"},h("img",{src:l.src,alt:l.alt}));}):(editing?h("span",{class:"st-logo ph"},"Logo goes here"):null));
   e.logos.classList.remove("pop");void e.logos.offsetWidth;e.logos.classList.add("pop");
+  var ph=chapterPhoto(c);rc(e.photo,ph?h("img",{src:ph.src,alt:ph.alt}):null);e.photo.hidden=!ph;
+  if(ph){e.photo.classList.remove("pop");void e.photo.offsetWidth;e.photo.classList.add("pop");}
   var p=state.profile,wa=waLink("Hi "+first()+", I saw your portfolio and would like to talk about a role.");
   rc(e.cap,h("div",{class:"when",text:[c.year,c.place].filter(Boolean).join(" · ")}),h("h3",{text:c.title||""}),h("p",{text:c.text||""}),
     sceneOf(story.i)==="next"?h("div",{class:"idea-cta"},wa?h("a",{class:"btn primary sm",href:wa,target:"_blank",rel:"noopener"},icon("chat"),"Text me"):null,
