@@ -424,3 +424,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .st-logo img{max-width:100%;max-height:100%;object-fit:contain;display:block}
 .st-logo.ph{font:500 11px/1.2 var(--f-mono);color:var(--muted);text-align:center;background:var(--surface);border:1.5px dashed var(--line);box-shadow:none}
 @media (max-width:600px){.st-logo{width:48px;height:48px;padding:6px;border-radius:12px}}
+
+/* photos */
+.spot-card.has-photo{padding-top:0;overflow:hidden}
+.spot-photo{margin:0 -22px 4px;height:170px;overflow:hidden;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.spot-photo img{width:100%;height:100%;object-fit:cover;object-position:43% 40%;display:block;transition:transform .6s}
+.spot-card.has-photo:hover .spot-photo img{transform:scale(1.04)}
+.t-photo{display:block;width:100%;max-width:560px;border-radius:14px;margin-top:12px}
+.st-photo{position:absolute;right:16px;top:96px;width:clamp(130px,24%,230px);background:#fff;padding:6px 6px 18px;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.2);transform:rotate(3deg);pointer-events:none}
+.st-photo img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:43% 40%;border-radius:3px}
+.st-photo.pop{animation:photoIn .6s cubic-bezier(.3,1.4,.6,1)}
+@keyframes photoIn{from{transform:rotate(-8deg) translateY(-14px) scale(.8);opacity:0}}
+@media (max-width:600px){.st-photo{top:70px;right:10px;padding:4px 4px 10px}}
