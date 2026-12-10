@@ -251,5 +251,71 @@ window.PORTFOLIO_DATA = {
       "detail": "Certified"
     }
   ],
-  "resumes": []
+  "resumes": [],
+  "story": [
+    {
+      "id": "s1",
+      "year": "2018",
+      "place": "Dhaka, Bangladesh",
+      "title": "Where it started",
+      "scene": "study",
+      "text": "Started a B.Sc. in Computer Science and Engineering at BRAC University, and later tutored and mentored other students."
+    },
+    {
+      "id": "s2",
+      "year": "2022",
+      "place": "Dhaka, Bangladesh",
+      "title": "My first job in tech",
+      "scene": "code",
+      "text": "Joined Kandari Technologies as a Trainee Software Engineer, building Laravel web apps and shipping fixes with Git."
+    },
+    {
+      "id": "s3",
+      "year": "2023",
+      "place": "Dhaka → Hobart",
+      "title": "The big move",
+      "scene": "flight",
+      "text": "Packed my bags for Tasmania to start a Master of IT & Systems at the University of Tasmania."
+    },
+    {
+      "id": "s4",
+      "year": "2023",
+      "place": "Hobart & Bridgewater",
+      "title": "Night shifts, leading teams",
+      "scene": "shifts",
+      "text": "Studied by day and led teams at night as Assistant Nightfill Manager at Woolworths and Shift Manager at McDonald's Howrah."
+    },
+    {
+      "id": "s5",
+      "year": "2025",
+      "place": "Hobart",
+      "title": "Back to hands-on IT",
+      "scene": "car",
+      "text": "Systems Support at Hobart Car Hire: setting up PCs, upgrading hardware, fixing networks, printers and user accounts."
+    },
+    {
+      "id": "s6",
+      "year": "2025",
+      "place": "University of Tasmania",
+      "title": "Graduated!",
+      "scene": "campus",
+      "text": "Finished my Master's with a 6.31/7 GPA and a place on the Roll of Excellence."
+    },
+    {
+      "id": "s7",
+      "year": "2026",
+      "place": "Aurora Energy, Hobart",
+      "title": "Helping Tasmanians every day",
+      "scene": "energy",
+      "text": "Customer Service Officer at Aurora Energy, solving app login, MFA and account access issues and escalating incidents in Jira."
+    },
+    {
+      "id": "s8",
+      "year": "Next",
+      "place": "Your team?",
+      "title": "The next chapter",
+      "scene": "next",
+      "text": "Open to IT Support, Business Analyst, Junior Software Developer and Web Designer roles. Let's talk."
+    }
+  ]
 };
