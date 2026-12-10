@@ -5,14 +5,15 @@ window.PORTFOLIO_DATA = {
   "profile": {
     "name": "Towhid Khan",
     "role": "IT Technician · Desktop Support · Systems Administration",
-    "status": "Open to IT support and systems roles",
+    "status": "Open to work",
     "about": "Master of IT & Systems graduate (Cybersecurity & AI) from the University of Tasmania. I keep people and workplace technology running: Windows, hardware, Microsoft 365, user access and incident troubleshooting.",
     "location": "Hobart, Tasmania",
     "whatsapp": "61451848037",
     "linkedin": "https://www.linkedin.com/in/towhidkhan1/",
     "github": "https://github.com/TowhidKhan01",
     "email": "towhidkhan.au@gmail.com",
-    "photo": ""
+    "photo": "",
+    "openTo": "IT Support, Business Analyst, Junior Software Developer, Web Designer"
   },
   "facts": [
     {

@@ -24,6 +24,7 @@ function safeUrl(u){u=String(u||"").trim();return /^https:\/\//i.test(u)?u:null;
 function blob(id){id=String(id||"").trim();if(/^[0-9a-f]{32}$/.test(id))return "/_blob/"+id;if(/^https:\/\/[^\s"'()<>]+$/i.test(id))return id;if(/^(\.\/)?[\w\-]+(\/[\w\-.]+)*\.(png|jpe?g|webp|gif|svg|mp4|webm|pdf)$/i.test(id))return id;return null;}
 function digits(s){return String(s||"").replace(/\D/g,"");}
 function initials(n){return String(n||"").replace(/[,()]/g," ").split(/\s+/).filter(function(w){return !/^(of|the|and|&|pty|ltd|inc)$/i.test(w);}).filter(Boolean).slice(0,2).map(function(w){return w[0].toUpperCase();}).join("")||"•";}
+function joinRoles(a){a=a.map(function(x){return x.split(" ").map(function(w){return /^[A-Z0-9]{2,}$/.test(w)?w:w.toLowerCase();}).join(" ");});return a.length>1?a.slice(0,-1).join(", ")+" or "+a[a.length-1]:a[0];}
 function first(){return (state.profile.name||"").split(" ")[0]||"";}
 function waLink(text){var n=digits(state.profile.whatsapp);return n?"https://wa.me/"+n+(text?"?text="+encodeURIComponent(text):""):null;}
 function prettyPhone(){var n=digits(state.profile.whatsapp);if(n.indexOf("61")===0&&n.length===11)return "+61 "+n.slice(2,5)+" "+n.slice(5,8)+" "+n.slice(8);return n?"+"+n:"";}
@@ -53,7 +54,7 @@ function icon(n){return h("span",{html:I[n],style:"display:contents"});}
 
 /* ---------- edit schemas ---------- */
 var S={
-  profile:[["name","Name"],["role","Headline"],["status","Status line (green dot)"],["about","About you","textarea"],["location","Location"],["whatsapp","WhatsApp number","text","Country code and number, e.g. 61451848037"],["linkedin","LinkedIn URL","url"],["github","GitHub URL","url"],["email","Email"],["photo","Profile photo (shown in the centre of the network)","image"],["cover","Background picture behind the top section (optional)","image"],["video","Background video behind the top section (optional, MP4 or WebM, loops silently)","video"]],
+  profile:[["name","Name"],["role","Headline"],["status","Status line (green dot)"],["openTo","Roles you are open to","text","Separate with commas, e.g. IT Support, Web Designer"],["about","About you","textarea"],["location","Location"],["whatsapp","WhatsApp number","text","Country code and number, e.g. 61451848037"],["linkedin","LinkedIn URL","url"],["github","GitHub URL","url"],["email","Email"],["photo","Profile photo (shown in the centre of the network)","image"],["cover","Background picture behind the top section (optional)","image"],["video","Background video behind the top section (optional, MP4 or WebM, loops silently)","video"]],
   facts:[["v","Text"]],
   stats:[["v","Big number or word","text","e.g. 6.31/7"],["l","Label"]],
   skills:[["short","Short label (on the node)"],["group","Group name"],["items","Skills","textarea","Separate with commas"]],
@@ -103,6 +104,7 @@ function hero(){
     h("div",{class:"wrap hero"},
     h("div",null,
       p.status?h("div",{class:"status"},h("i"),p.status):null,
+      list(p.openTo).length?h("ul",{class:"open-to","aria-label":"Roles I'm open to"},list(p.openTo).map(function(r){return h("li",{text:r});})):null,
       h("h1",null,parts.join(" ")+(last?" ":""),last?h("span",{text:last}):null),
       h("div",{class:"role",text:p.role}),
       h("p",{class:"about",text:p.about}),
@@ -267,7 +269,7 @@ function contact(){
     h("div",null,
       h("div",{class:"eyebrow"},"Get in touch"),
       h("h2",null,"Let's work together."),
-      h("p",{class:"lead"},"Hiring for IT support, desktop or systems roles? WhatsApp is the fastest way to reach me."),
+      h("p",{class:"lead"},(list(p.openTo).length?"Hiring for "+joinRoles(list(p.openTo))+" roles? ":"")+"WhatsApp is the fastest way to reach me."),
       prettyPhone()?chan("chat","WhatsApp / phone",prettyPhone(),waLink(),prettyPhone()):null,
       li?chan("person","LinkedIn",li.replace(/^https:\/\/(www\.)?/,"").replace(/\/$/,""),li,null):null,
       p.email?chan("mail","Email",p.email,null,p.email):null,
