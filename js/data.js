@@ -1,0 +1,254 @@
+/* Your portfolio content. Edit this file to change the website.
+   Add a project: copy one { ... } block inside "projects", paste it after a comma, and change the text.
+   Tip: open the site with ?edit at the end of the address to edit it with forms. */
+window.PORTFOLIO_DATA = {
+  "profile": {
+    "name": "Towhid Khan",
+    "role": "IT Technician · Desktop Support · Systems Administration",
+    "status": "Open to IT support and systems roles",
+    "about": "Master of IT & Systems graduate (Cybersecurity & AI) from the University of Tasmania. I keep people and workplace technology running: Windows, hardware, Microsoft 365, user access and incident troubleshooting.",
+    "location": "Hobart, Tasmania",
+    "whatsapp": "61451848037",
+    "linkedin": "https://www.linkedin.com/in/towhidkhan1/",
+    "github": "https://github.com/TowhidKhan01",
+    "email": "towhidkhan.au@gmail.com",
+    "photo": ""
+  },
+  "facts": [
+    {
+      "k": "Now",
+      "v": "Customer Service Officer, Aurora Energy"
+    },
+    {
+      "k": "Based in",
+      "v": "Hobart, Tasmania"
+    },
+    {
+      "k": "Work rights",
+      "v": "Full Australian work rights"
+    },
+    {
+      "k": "Licence",
+      "v": "Full driver's licence"
+    },
+    {
+      "k": "Mobility",
+      "v": "Open to relocation"
+    }
+  ],
+  "stats": [
+    {
+      "v": "6.31/7",
+      "l": "Master's GPA, Roll of Excellence"
+    },
+    {
+      "v": "2",
+      "l": "Degrees in IT and Computer Science"
+    },
+    {
+      "v": "2",
+      "l": "Published research papers"
+    },
+    {
+      "v": "AZ-900",
+      "l": "Microsoft Azure, in preparation"
+    }
+  ],
+  "skills": [
+    {
+      "short": "Desktop",
+      "group": "Desktop & OS support",
+      "items": "Windows 10/11, Windows installation & upgrades, Linux fundamentals, Device deployment, BIOS & boot troubleshooting, Software installation & testing"
+    },
+    {
+      "short": "Hardware",
+      "group": "Hardware & peripherals",
+      "items": "RAM, SSD & HDD replacement, Printers & scanners, Point-of-sale equipment, Desktop & laptop setup"
+    },
+    {
+      "short": "Microsoft",
+      "group": "Microsoft & identity",
+      "items": "Microsoft 365, Outlook, Teams, SharePoint, Active Directory, Microsoft Entra ID, Intune, SCCM"
+    },
+    {
+      "short": "Network",
+      "group": "Networking",
+      "items": "LAN & Wi-Fi troubleshooting, DNS, DHCP, Shared printers, Network drives"
+    },
+    {
+      "short": "Service desk",
+      "group": "Service tools",
+      "items": "Jira, Confluence, Trello, Power Apps, HubCX, Incident management, Technical documentation"
+    },
+    {
+      "short": "Code",
+      "group": "Development",
+      "items": "PHP, Laravel, JavaScript, HTML, CSS, MySQL, PostgreSQL, SQL Server, Python, Git & GitHub"
+    }
+  ],
+  "projects": [
+    {
+      "id": "p1",
+      "title": "AI Sentiment Classifier",
+      "year": "UTAS · Master's",
+      "summary": "Sentiment classification model trained on text data using an LSTM neural network, built with Python and Keras.",
+      "tags": "Python, Machine Learning",
+      "link": "",
+      "repo": "",
+      "image": ""
+    },
+    {
+      "id": "p2",
+      "title": "Expense Management App",
+      "year": "UTAS · Master's",
+      "summary": "Database-backed web application for recording, categorising and tracking expenses.",
+      "tags": "Laravel, PHP, MySQL",
+      "link": "",
+      "repo": "",
+      "image": ""
+    },
+    {
+      "id": "p3",
+      "title": "Student Management System",
+      "year": "BRAC University",
+      "summary": "Web application with user authentication, payment-related features and PDF generation for student records.",
+      "tags": "Laravel, PHP, MySQL",
+      "link": "",
+      "repo": "",
+      "image": ""
+    },
+    {
+      "id": "p4",
+      "title": "ICT Business Analysis",
+      "year": "UTAS · Master's",
+      "summary": "ICT recommendations for a business built from stakeholder requirements, SWOT analysis, UML models and process maps.",
+      "tags": "Business Analysis, UML",
+      "link": "",
+      "repo": "",
+      "image": ""
+    },
+    {
+      "id": "p5",
+      "title": "SweetCoat-2D",
+      "year": "IJCNN · 2023",
+      "summary": "Published research on Bangla spelling correction using edit distance and string matching.",
+      "tags": "Research, NLP",
+      "link": "",
+      "repo": "",
+      "image": ""
+    },
+    {
+      "id": "p6",
+      "title": "Multilingual Text Classification",
+      "year": "ICCIT · 2022",
+      "summary": "Published research on efficient text preprocessing and classification for multilingual data.",
+      "tags": "Research, NLP, Python",
+      "link": "",
+      "repo": "",
+      "image": ""
+    }
+  ],
+  "experience": [
+    {
+      "id": "e1",
+      "role": "Customer Service Officer",
+      "org": "Aurora Energy Pty Ltd",
+      "place": "Hobart, TAS",
+      "dates": "2026 – Present",
+      "points": "Troubleshoot Aurora Plus login, password, MFA and account access issues\nRecord and escalate technical incidents through Jira\nVerify customer identities through the Admin Portal in line with privacy requirements\nCoordinate work with Teams, Outlook, SharePoint and a Power Apps job tracker",
+      "skills": "Application troubleshooting, User access, Jira, Microsoft 365",
+      "logo": ""
+    },
+    {
+      "id": "e2",
+      "role": "Systems Support",
+      "org": "Hobart Car Hire",
+      "place": "Hobart, TAS",
+      "dates": "2025 – 2026",
+      "points": "Installed, configured and maintained desktops, laptops and peripherals\nInstalled Windows, performed upgrades and set up business applications\nCreated user accounts and permissions; configured shared printers and network drives\nUpgraded RAM, SSDs and hard drives; diagnosed boot and OS issues\nTroubleshot printers, scanners, POS equipment and LAN/Wi-Fi connectivity",
+      "skills": "Desktop support, Windows administration, Hardware, Networking",
+      "logo": ""
+    },
+    {
+      "id": "e3",
+      "role": "Shift Manager",
+      "org": "McDonald's Howrah",
+      "place": "Hobart, TAS",
+      "dates": "2023 – 2026",
+      "points": "Coordinated team members and daily operations in a fast-paced environment\nAllocated tasks and managed competing priorities during busy shifts",
+      "skills": "Leadership, Prioritisation",
+      "logo": ""
+    },
+    {
+      "id": "e5",
+      "logo": "",
+      "role": "Assistant Nightfill Manager",
+      "org": "Woolworths Supermarket",
+      "place": "Bridgewater, TAS",
+      "dates": "2023 – 2026",
+      "points": "",
+      "skills": ""
+    },
+    {
+      "id": "e4",
+      "role": "Trainee Software Engineer",
+      "org": "Kandari Technologies Ltd",
+      "place": "Dhaka, Bangladesh",
+      "dates": "2022 – 2023",
+      "points": "Developed web applications with Laravel, PHP, MySQL and Bootstrap\nTested and debugged features and implemented code improvements\nUsed Git and GitHub; assisted with deployment and maintenance",
+      "skills": "PHP, Laravel, MySQL, Git",
+      "logo": ""
+    },
+    {
+      "id": "e6",
+      "logo": "",
+      "role": "Student Tutor & Mentor",
+      "org": "BRAC University",
+      "place": "Dhaka, Bangladesh",
+      "dates": "2021 – 2023",
+      "points": "",
+      "skills": ""
+    }
+  ],
+  "education": [
+    {
+      "id": "d1",
+      "title": "Master of Information Technology and Systems (Cybersecurity & AI)",
+      "org": "University of Tasmania",
+      "dates": "2023 – 2025",
+      "detail": "GPA 6.31 / 7.00 · Roll of Excellence\nSoftware engineering, cybersecurity, data management, AI, machine learning and SQL.",
+      "logo": ""
+    },
+    {
+      "id": "d2",
+      "title": "B.Sc. in Computer Science and Engineering",
+      "org": "BRAC University, Dhaka",
+      "dates": "2018 – 2023",
+      "detail": "Computer networks, operating systems, data structures and algorithms, databases and software engineering.",
+      "logo": ""
+    }
+  ],
+  "credentials": [
+    {
+      "id": "c1",
+      "title": "Engineers Australia",
+      "detail": "Positive skills assessment, Engineering Technologist"
+    },
+    {
+      "id": "c2",
+      "title": "ACS Professional Year Program (QIBA)",
+      "detail": "In progress"
+    },
+    {
+      "id": "c3",
+      "title": "Microsoft Azure Fundamentals (AZ-900)",
+      "detail": "Preparing"
+    },
+    {
+      "id": "c4",
+      "title": "First Aid, CPR & fire safety",
+      "detail": "Certified"
+    }
+  ],
+  "resumes": []
+};
