@@ -16,6 +16,7 @@ function clone(o){return JSON.parse(JSON.stringify(o));}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function h(tag,attrs){var el=document.createElement(tag);if(attrs)for(var k in attrs){var v=attrs[k];if(v==null||v===false)continue;if(k==="class")el.className=v;else if(k==="text")el.textContent=v;else if(k==="html")el.innerHTML=v;else if(k.slice(0,2)==="on")el.addEventListener(k.slice(2),v);else el.setAttribute(k,v===true?"":v);}
   for(var i=2;i<arguments.length;i++)add(el,arguments[i]);return el;}
+function rc(el){el.textContent="";for(var i=1;i<arguments.length;i++)add(el,arguments[i]);}
 function add(el,c){if(c==null||c===false)return;if(Array.isArray(c)){c.forEach(function(x){add(el,x);});return;}el.append(c.nodeType?c:document.createTextNode(String(c)));}
 function list(s){return String(s||"").split(",").map(function(x){return x.trim();}).filter(Boolean);}
 function lines(s){return String(s||"").split("\n").map(function(x){return x.trim();}).filter(Boolean);}
@@ -68,7 +69,7 @@ var META={facts:["Quick facts","v"],stats:["Highlights","v"],skills:["Skill area
 function render(){
   stopCycle();
   var app=document.getElementById("app");
-  app.replaceChildren(topbar(),h("main",{id:"top"},hero(),spotlight(),stats(),projects(),journey(),contact()),footer(),editing?h("div",{class:"spacer"}):null,editing?editbar():null);
+  rc(app,topbar(),h("main",{id:"top"},hero(),spotlight(),stats(),projects(),journey(),contact()),footer(),editing?h("div",{class:"spacer"}):null,editing?editbar():null);
   selectSkill(Math.min(sel,Math.max(0,state.skills.length-1)),false);
   observe();onScroll();watchHero();reveal();countUp();
   if(editing)saveStash();
@@ -140,7 +141,7 @@ function selectSkill(i,user){
   document.querySelectorAll(".link").forEach(function(l){l.classList.toggle("on",l.getAttribute("data-i")===String(i));});
   var pn=document.getElementById("skill-panel");if(!pn)return;
   var g=state.skills[i],items=list(g.items);
-  pn.replaceChildren(h("div",{class:"fade-in"},
+  rc(pn,h("div",{class:"fade-in"},
     h("div",{class:"ph"},h("h3",{text:g.group}),h("small",null,(i+1)+" / "+state.skills.length)),
     h("div",{class:"chips"},items.map(function(s){return h("span",{class:"chip",text:s});}))));
 }
@@ -385,7 +386,7 @@ function manage(key){
   var m=META[key];
   sheet(m[0],function(box,close){
     function draw(){
-      box.replaceChildren(h("h3",{text:m[0]}),
+      rc(box,h("h3",{text:m[0]}),
         state[key].length?h("div",null,state[key].map(function(it,i){return h("div",{class:"mrow"},h("span",{text:it[m[1]]||"Untitled"}),
           h("button",{class:"mini",type:"button","aria-label":"Move up",onclick:function(){mv(i,-1);}},"↑"),
           h("button",{class:"mini",type:"button","aria-label":"Move down",onclick:function(){mv(i,1);}},"↓"),
