@@ -100,6 +100,16 @@ window.PORTFOLIO_DATA = {
       "image": "images/fleetdesk.jpg"
     },
     {
+      "id": "p5",
+      "title": "Device Health Checker",
+      "year": "2026 · Python IT support tool",
+      "summary": "Command-line tool for service desk technicians: runs 12 checks on a Windows PC across storage, performance, security (Defender, firewall, updates, BitLocker), network and battery, gives a 0-100 health score with a Level 1 fix for each issue, and saves HTML and JSON reports for tickets. A fleet dashboard ranks many PCs by health. Read-only by default, with tests run in GitHub Actions.",
+      "tags": "Python, Windows, IT Support, Security, CLI, GitHub Actions",
+      "link": "",
+      "repo": "https://github.com/TowhidKhan01/device-health-checker",
+      "image": "images/device-health-checker.jpg"
+    },
+    {
       "id": "p1",
       "title": "AI Sentiment Classifier",
       "year": "UTAS · Master's",
