@@ -8,6 +8,7 @@ var saved=JSON.parse(JSON.stringify(window.PORTFOLIO_DATA||{}));
 ["profile"].forEach(function(k){if(!saved[k])saved[k]={};});
 ["stats","facts","skills","projects","research","experience","education","credentials","resumes","story"].forEach(function(k){if(!Array.isArray(saved[k]))saved[k]=[];});
 var state=clone(saved);
+var BASE=String(hash(JSON.stringify(window.PORTFOLIO_DATA||{})));
 var editing=false, canEdit=false, busy=false, barMsg="";
 var filter="All", tab="work", sel=0, cycleTimer=null, openIds={}, observer=null;
 var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -680,7 +681,7 @@ function editbar(){
     h("button",{class:"btn primary sm",type:"button",onclick:downloadData},"Download data.js")));
 }
 function clearStash(){try{localStorage.removeItem(STASH);}catch(e){}}
-function saveStash(){try{if(dirty())localStorage.setItem(STASH,JSON.stringify(state));else clearStash();}catch(e){}}
+function saveStash(){try{if(dirty()){var o=clone(state);o.__base=BASE;localStorage.setItem(STASH,JSON.stringify(o));}else clearStash();}catch(e){}}
 
 function downloadData(){
   var text="/* Your portfolio content. Edit this file to change the website.\n   Tip: open the site with ?edit at the end of the address to edit it with forms. */\nwindow.PORTFOLIO_DATA = "+JSON.stringify(state,null,2)+";\n";
@@ -692,7 +693,8 @@ function downloadData(){
 /* Edit mode: add ?edit to the address, e.g. https://towhidkhan01.github.io/?edit */
 canEdit=/[?&]edit\b/.test(location.search);
 if(canEdit){editing=true;var stash=null;try{stash=localStorage.getItem(STASH);}catch(e){}
-  if(stash){try{state=JSON.parse(stash);barMsg="Restored your unsaved edits from this browser.";}catch(e){clearStash();}}}
+  /* Only restore a draft made from the current data.js; an older draft would hide newer published changes. */
+  if(stash){try{var st=JSON.parse(stash);if(st&&st.__base===BASE){delete st.__base;state=st;barMsg="Restored your unsaved edits from this browser.";}else clearStash();}catch(e){clearStash();}}}
 
 var th=null;try{th=localStorage.getItem(THEME);}catch(e){}document.documentElement.setAttribute("data-theme",th==="dark"?"dark":"light");
 render();
