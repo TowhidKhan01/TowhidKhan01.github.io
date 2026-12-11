@@ -6,7 +6,7 @@ var FONTS="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wgh
 var STASH="tk-portfolio-draft", THEME="tk-theme";
 var saved=JSON.parse(JSON.stringify(window.PORTFOLIO_DATA||{}));
 ["profile"].forEach(function(k){if(!saved[k])saved[k]={};});
-["stats","facts","skills","projects","experience","education","credentials","resumes","story"].forEach(function(k){if(!Array.isArray(saved[k]))saved[k]=[];});
+["stats","facts","skills","projects","research","experience","education","credentials","resumes","story"].forEach(function(k){if(!Array.isArray(saved[k]))saved[k]=[];});
 var state=clone(saved);
 var editing=false, canEdit=false, busy=false, barMsg="";
 var filter="All", tab="work", sel=0, cycleTimer=null, openIds={}, observer=null;
@@ -47,9 +47,16 @@ var I={
   chev:P+'<path d="M6 9l6 6 6-6"/></svg>',
   sun:P+'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
   moon:P+'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
-  arrow:P+'<path d="M7 17L17 7M8 7h9v9"/></svg>'
+  arrow:P+'<path d="M7 17L17 7M8 7h9v9"/></svg>',
+  shield:P+'<path d="M12 3l8 3v6c0 5-3.4 8.3-8 9-4.6-.7-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+  brain:P+'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a3 3 0 0 0-3-1z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/><path d="M12 9h2M12 14h2"/></svg>',
+  paper:P+'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg>'
 };
 var NODE_ICONS=["monitor","chip","cloud","net","ticket","code"];
+/* pick an icon from the skill name, e.g. "Security" gets a shield */
+function nodeIcon(g,i){var t=((g.short||"")+" "+(g.group||"")).toLowerCase();
+  var m=[["secur","shield"],["cyber","shield"],["ai","brain"],["machine","brain"],["code","code"],["develop","code"],["network","net"],["microsoft","cloud"],["cloud","cloud"],["hardware","chip"],["support","monitor"],["desktop","monitor"],["service","ticket"]];
+  for(var k=0;k<m.length;k++){if(new RegExp("\\b"+m[k][0]).test(t))return m[k][1];}return NODE_ICONS[i%NODE_ICONS.length];}
 function icon(n){return h("span",{html:I[n],style:"display:contents"});}
 
 /* ---------- edit schemas ---------- */
@@ -59,20 +66,21 @@ var S={
   stats:[["v","Big number or word","text","e.g. 6.31/7"],["l","Label"]],
   skills:[["short","Short label (on the node)"],["group","Group name"],["items","Skills","textarea","Separate with commas"]],
   projects:[["title","Project title"],["year","Context or year","text","e.g. 2026 · Personal project"],["summary","Description","textarea"],["tags","Tags","text","Separate with commas, e.g. Python, Azure"],["link","Live link","url","Must start with https://"],["repo","Code link","url","Must start with https://"],["image","Cover image (optional; a pattern is drawn if empty)","image"],["video","Demo video (optional, MP4 or WebM, plays in the project details)","video"]],
+  research:[["title","Paper title"],["venue","Conference or journal","text","e.g. IJCNN 2023 · International Joint Conference on Neural Networks"],["publisher","Publisher","text","e.g. IEEE"],["year","Year"],["summary","What the paper is about","textarea"],["tags","Topics","text","Separate with commas, e.g. NLP, AI"],["link","Link to the paper","url","Must start with https://"]],
   experience:[["logo","Company logo","image"],["role","Role"],["org","Organisation"],["place","Location"],["dates","Dates"],["points","Highlights","textarea","One per line"],["skills","Skills","text","Separate with commas"]],
   education:[["logo","Institution logo","image"],["photo","Photo (optional, e.g. graduation day)","image"],["title","Qualification"],["org","Institution"],["dates","Dates"],["detail","Details","textarea"]],
   credentials:[["title","Title"],["detail","Status or detail"]],
   resumes:[["label","Name","text","e.g. IT Technician CV"],["updated","Updated","text","e.g. Dec 2026"],["file","PDF file","pdf"]],
   story:[["year","Year (shown on the signpost)"],["place","Place"],["title","Chapter title"],["text","What happened","textarea"],["scene","Scene","text","One of: study, code, flight, shifts, car, campus, energy, next"],["outfit","Outfit (optional)","text","Leave empty to match the scene, or one of: hoodie, dev, travel, hivis, polo, gown, headset, suit"],["logo","Logo (optional). Logos you add to Work and Education show up here automatically","image"],["photo","Photo (optional). A graduation photo added in Education shows on that chapter automatically","image"]]
 };
-var META={facts:["Quick facts","v"],stats:["Highlights","v"],skills:["Skill areas","group"],projects:["Projects","title"],experience:["Work","role"],education:["Education","title"],credentials:["Qualifications","title"],resumes:["Resumes","label"],story:["Story chapters","title"]};
+var META={facts:["Quick facts","v"],stats:["Highlights","v"],skills:["Skill areas","group"],projects:["Projects","title"],research:["Research papers","title"],experience:["Work","role"],education:["Education","title"],credentials:["Qualifications","title"],resumes:["Resumes","label"],story:["Story chapters","title"]};
 
 /* ---------- render ---------- */
 function render(){
   stopCycle();
   var app=document.getElementById("app");
   storyStop();
-  rc(app,topbar(),h("main",{id:"top"},hero(),spotlight(),stats(),projects(),idea(),storySec(),journey(),contact()),footer(),editing?h("div",{class:"spacer"}):null,editing?editbar():null);
+  rc(app,topbar(),h("main",{id:"top"},hero(),spotlight(),stats(),projects(),research(),idea(),storySec(),journey(),contact()),footer(),editing?h("div",{class:"spacer"}):null,editing?editbar():null);
   selectSkill(Math.min(sel,Math.max(0,state.skills.length-1)),false);
   observe();onScroll();watchHero();reveal();countUp();storyWatch();
   if(editing)saveStash();
@@ -85,7 +93,7 @@ function topbar(){
   var wa=waLink(), dark=isDark();
   return h("header",{class:"top"},h("div",{class:"wrap top-in"},
     h("a",{class:"mark",href:"#top","aria-label":"Back to top"},initials(state.profile.name)),
-    h("nav",{class:"nav","aria-label":"Sections"},[["about","About"],["projects","Projects"],["story","Story"],["journey","Journey"],["contact","Contact"]].map(function(x){return h("a",{href:"#"+x[0],"data-sec":x[0]},x[1]);})),
+    h("nav",{class:"nav","aria-label":"Sections"},[["about","About"],["projects","Projects"],["research","Research"],["story","Story"],["journey","Journey"],["contact","Contact"]].map(function(x){return h("a",{href:"#"+x[0],"data-sec":x[0]},x[1]);})),
     h("button",{class:"icon-btn",type:"button","aria-label":dark?"Switch to light mode":"Switch to dark mode",title:dark?"Light mode":"Dark mode",onclick:toggleTheme,html:dark?I.sun:I.moon}),
     canEdit&&!editing?h("button",{class:"btn ghost sm",type:"button",onclick:function(){editing=true;barMsg="";render();}},"Edit"):null,
     wa?h("a",{class:"btn primary sm",href:wa,target:"_blank",rel:"noopener"},icon("chat"),h("span",{class:"wa-label"},"WhatsApp")):null),
@@ -132,7 +140,7 @@ function network(){
   state.skills.forEach(function(g,i){
     net.append(h("button",{class:"node",type:"button","data-i":String(i),"aria-pressed":"false",style:"left:"+pos[i][0].toFixed(2)+"%;top:"+pos[i][1].toFixed(2)+"%",
       onclick:function(){selectSkill(i,true);},onmouseenter:function(){selectSkill(i,true);}},
-      h("span",{class:"dot",html:I[NODE_ICONS[i%NODE_ICONS.length]]}),h("span",{class:"nl",text:g.short||g.group})));
+      h("span",{class:"dot",html:I[nodeIcon(g,i)]}),h("span",{class:"nl",text:g.short||g.group})));
   });
   wrap.append(net,h("div",{class:"skill-panel",id:"skill-panel","aria-live":"polite"}));
   return wrap;
@@ -195,7 +203,7 @@ function projects(){
   var shown=state.projects.filter(function(p){return filter==="All"||list(p.tags).indexOf(filter)>=0;});
   var gh=safeUrl(state.profile.github);
   return h("section",{class:"wrap sec",id:"projects"},
-    h("div",{class:"sec-head"},h("div",null,h("div",{class:"eyebrow"},"Selected work"),h("h2",null,"Projects"),h("p",null,"From study, work and research. Tap a card for details.")),
+    h("div",{class:"sec-head"},h("div",null,h("div",{class:"eyebrow"},"Selected work"),h("h2",null,"Projects"),h("p",null,"From study and work. Tap a card for details.")),
       gh?h("a",{class:"btn ghost sm",href:gh,target:"_blank",rel:"noopener"},icon("code"),"GitHub"):null),
     state.projects.length>1?h("div",{class:"filters",role:"group","aria-label":"Filter projects by tag"},tags.map(function(t){return h("button",{type:"button","aria-pressed":String(t===filter),onclick:function(){filter=t;refresh("projects",projects);}},t);})):null,
     shown.length?h("div",{class:"grid"},shown.map(function(p){
@@ -208,6 +216,27 @@ function projects(){
           h("div",{class:"chips"},list(p.tags).map(function(t){return h("span",{class:"chip accent",text:t});})),
           h("span",{class:"more"},"View details →")));})):h("div",{class:"empty"},"Projects coming soon."),
     tool("Edit projects",function(){manage("projects");}));
+}
+
+function research(){
+  var rs=state.research||[];
+  if(!rs.length&&!editing)return null;
+  return h("section",{class:"wrap sec",id:"research"},
+    h("div",{class:"sec-head"},h("div",null,h("div",{class:"eyebrow"},"Published research"),h("h2",null,"Research"),
+      h("p",null,"Peer-reviewed papers in artificial intelligence and natural language processing."))),
+    rs.length?h("div",{class:"papers"},rs.map(function(r,i){
+      var link=safeUrl(r.link);
+      return h("article",{class:"paper rv"},
+        h("div",{class:"paper-side","aria-hidden":"true"},h("span",{class:"paper-ico",html:I.paper}),h("span",{class:"paper-no",text:String(i+1).padStart(2,"0")})),
+        h("div",{class:"paper-body"},
+          h("div",{class:"paper-meta"},r.publisher?h("span",{class:"chip accent",text:r.publisher}):null,h("span",{text:[r.venue,r.year&&r.venue&&r.venue.indexOf(r.year)>=0?"":r.year].filter(Boolean).join(" · ")}),h("span",{class:"peer"},"Peer-reviewed")),
+          h("h3",{text:r.title}),
+          r.summary?h("p",{text:r.summary}):null,
+          h("div",{class:"paper-foot"},
+            h("div",{class:"chips"},list(r.tags).map(function(t){return h("span",{class:"chip",text:t});})),
+            link?h("a",{class:"btn ghost sm",href:link,target:"_blank",rel:"noopener"},"Read the paper",icon("arrow")):null)));
+    })):h("div",{class:"empty"},"No papers yet."),
+    tool("Edit research",function(){manage("research");}));
 }
 
 function openProject(p){
@@ -566,7 +595,7 @@ function observe(){
   if(!("IntersectionObserver" in window))return;
   if(observer)observer.disconnect();
   observer=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){document.querySelectorAll(".nav a").forEach(function(a){a.setAttribute("aria-current",String(a.getAttribute("data-sec")===e.target.id));});}});},{rootMargin:"-45% 0px -50% 0px"});
-  ["about","projects","story","journey","contact"].forEach(function(id){var el=document.getElementById(id);if(el)observer.observe(el);});
+  ["about","projects","research","story","journey","contact"].forEach(function(id){var el=document.getElementById(id);if(el)observer.observe(el);});
 }
 
 function copyText(t,btn){

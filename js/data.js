@@ -1,19 +1,20 @@
 /* Your portfolio content. Edit this file to change the website.
    Add a project: copy one { ... } block inside "projects", paste it after a comma, and change the text.
+   Add a paper: do the same inside "research".
    Tip: open the site with ?edit at the end of the address to edit it with forms. */
 window.PORTFOLIO_DATA = {
   "profile": {
     "name": "Towhid Khan",
-    "role": "IT Technician · Desktop Support · Systems Administration",
+    "role": "Cybersecurity · Artificial Intelligence · IT Systems",
     "status": "Open to work",
-    "about": "Master of IT & Systems graduate (Cybersecurity & AI) from the University of Tasmania. I keep people and workplace technology running: Windows, hardware, Microsoft 365, user access and incident troubleshooting.",
+    "about": "Master of IT & Systems graduate from the University of Tasmania, majoring in Cybersecurity and Artificial Intelligence. I bring together security, AI research and hands-on IT: published IEEE research in natural language processing, full-stack projects with secure sign-in and role-based access, and day-to-day work keeping people, accounts and systems safe and running.",
     "location": "Hobart, Tasmania",
     "whatsapp": "61451848037",
     "linkedin": "https://www.linkedin.com/in/towhidkhan1/",
     "github": "https://github.com/TowhidKhan01",
     "email": "towhidkhan.au@gmail.com",
     "photo": "",
-    "openTo": "IT Support, Business Analyst, Junior Software Developer, Web Designer"
+    "openTo": "Cybersecurity Analyst, AI / Machine Learning, IT Support, Junior Software Developer"
   },
   "facts": [
     {
@@ -57,19 +58,19 @@ window.PORTFOLIO_DATA = {
   ],
   "skills": [
     {
-      "short": "Desktop",
-      "group": "Desktop & OS support",
-      "items": "Windows 10/11, Windows installation & upgrades, Linux fundamentals, Device deployment, BIOS & boot troubleshooting, Software installation & testing"
+      "short": "Security",
+      "group": "Cybersecurity",
+      "items": "Identity & access management, MFA & account security, Role-based access control, Secure sign-in with OAuth & Google, Privacy & data protection, Incident handling & escalation"
     },
     {
-      "short": "Hardware",
-      "group": "Hardware & peripherals",
-      "items": "RAM, SSD & HDD replacement, Printers & scanners, Point-of-sale equipment, Desktop & laptop setup"
+      "short": "AI & ML",
+      "group": "Artificial intelligence & ML",
+      "items": "Python, Machine learning, Deep learning (LSTM), Keras, Natural language processing, Text classification"
     },
     {
-      "short": "Microsoft",
-      "group": "Microsoft & identity",
-      "items": "Microsoft 365, Outlook, Teams, SharePoint, Active Directory, Microsoft Entra ID, Intune, SCCM"
+      "short": "Code",
+      "group": "Development",
+      "items": "JavaScript, Node.js, Express, PHP, Laravel, Python, HTML, CSS, SQL (MySQL, PostgreSQL, SQLite, SQL Server), Git & GitHub"
     },
     {
       "short": "Network",
@@ -77,23 +78,33 @@ window.PORTFOLIO_DATA = {
       "items": "LAN & Wi-Fi troubleshooting, DNS, DHCP, Shared printers, Network drives"
     },
     {
-      "short": "Service desk",
-      "group": "Service tools",
-      "items": "Jira, Confluence, Trello, Power Apps, HubCX, Incident management, Technical documentation"
+      "short": "Microsoft",
+      "group": "Microsoft & identity",
+      "items": "Microsoft 365, Outlook, Teams, SharePoint, Active Directory, Microsoft Entra ID, Intune, SCCM"
     },
     {
-      "short": "Code",
-      "group": "Development",
-      "items": "PHP, Laravel, JavaScript, HTML, CSS, MySQL, PostgreSQL, SQL Server, Python, Git & GitHub"
+      "short": "IT support",
+      "group": "IT support & service desk",
+      "items": "Windows 10/11, Device deployment, Hardware upgrades, Printers & POS equipment, Jira, Confluence, Incident management, Technical documentation"
     }
   ],
   "projects": [
+    {
+      "id": "p0",
+      "title": "FleetDesk — Car Rental Management",
+      "year": "2026 · Full-stack project",
+      "summary": "Web app for a Hobart car hire business: fleet, rego and insurance expiry reminders by email, bookings that can never overlap, receipts with ABN and logo, weekly and monthly income reports, Google sign-in, password reset, admin and staff permissions, and task assignment.",
+      "tags": "Node.js, Express, SQLite, JavaScript, OAuth, Security",
+      "link": "https://towhidkhan01.github.io/fleetdesk/demo/",
+      "repo": "https://github.com/TowhidKhan01/fleetdesk",
+      "image": "images/fleetdesk.jpg"
+    },
     {
       "id": "p1",
       "title": "AI Sentiment Classifier",
       "year": "UTAS · Master's",
       "summary": "Sentiment classification model trained on text data using an LSTM neural network, built with Python and Keras.",
-      "tags": "Python, Machine Learning",
+      "tags": "Python, Machine Learning, AI",
       "link": "",
       "repo": "",
       "image": ""
@@ -127,26 +138,28 @@ window.PORTFOLIO_DATA = {
       "link": "",
       "repo": "",
       "image": ""
+    }
+  ],
+  "research": [
+    {
+      "id": "r1",
+      "title": "SweetCoat-2D: Two-Dimensional Bangla Spelling Correction and Suggestion Using Levenshtein Edit Distance and String Matching Algorithm",
+      "venue": "IJCNN 2023 · International Joint Conference on Neural Networks",
+      "publisher": "IEEE",
+      "year": "2023",
+      "summary": "A spelling checker and suggestion system for Bangla that encodes words in a two-dimensional, English-coated form and ranks corrections with Levenshtein edit distance and string matching.",
+      "tags": "NLP, AI, Algorithms",
+      "link": "https://ieeexplore.ieee.org/document/10191392"
     },
     {
-      "id": "p5",
-      "title": "SweetCoat-2D",
-      "year": "IJCNN · 2023",
-      "summary": "Published research on Bangla spelling correction using edit distance and string matching.",
-      "tags": "Research, NLP",
-      "link": "",
-      "repo": "",
-      "image": ""
-    },
-    {
-      "id": "p6",
-      "title": "Multilingual Text Classification",
-      "year": "ICCIT · 2022",
-      "summary": "Published research on efficient text preprocessing and classification for multilingual data.",
-      "tags": "Research, NLP, Python",
-      "link": "",
-      "repo": "",
-      "image": ""
+      "id": "r2",
+      "title": "Multilingual Text Classification with an Efficient Preprocessing Technique",
+      "venue": "ICCIT 2022 · International Conference on Computer and Information Technology",
+      "publisher": "IEEE",
+      "year": "2022",
+      "summary": "Compared text-preprocessing methods and classification models on Bangla, English and cross-lingual (Bangla written in English letters) datasets to find combinations that classify multilingual text more accurately; mLSTM performed strongly.",
+      "tags": "NLP, Machine Learning, Python",
+      "link": "https://ieeexplore.ieee.org/document/10054834"
     }
   ],
   "experience": [

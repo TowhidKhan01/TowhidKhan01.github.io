@@ -436,3 +436,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .st-photo.pop{animation:photoIn .6s cubic-bezier(.3,1.4,.6,1)}
 @keyframes photoIn{from{transform:rotate(-8deg) translateY(-14px) scale(.8);opacity:0}}
 @media (max-width:600px){.st-photo{top:70px;right:10px;padding:4px 4px 10px}}
+
+/* ---------- research papers ---------- */
+.papers{display:grid;gap:16px}
+.paper{display:grid;grid-template-columns:76px minmax(0,1fr);gap:0;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
+.paper:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.paper-side{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 0;background:var(--accent-soft);color:var(--accent)}
+.paper-ico svg{width:26px;height:26px}
+.paper-no{font:500 13px/1 var(--f-mono);letter-spacing:.08em}
+.paper-body{padding:22px 24px}
+.paper-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:13.5px;color:var(--muted)}
+.paper-meta .peer{font:500 11px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ok)}
+.paper-meta .peer::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:6px;vertical-align:1px}
+.paper h3{font:700 clamp(18px,2.2vw,22px)/1.3 var(--f-display);margin:12px 0 8px;letter-spacing:-.01em;text-wrap:balance}
+.paper p{margin:0;color:var(--muted);max-width:75ch}
+.paper-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+@media (max-width:600px){.paper{grid-template-columns:1fr}.paper-side{flex-direction:row;justify-content:flex-start;padding:12px 18px}.paper-body{padding:18px}}
