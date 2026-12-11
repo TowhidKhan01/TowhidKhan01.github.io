@@ -60,7 +60,7 @@ window.PORTFOLIO_DATA = {
     {
       "short": "Security",
       "group": "Cybersecurity",
-      "items": "Identity & access management, MFA & account security, Role-based access control, Secure sign-in with OAuth & Google, Privacy & data protection, Incident handling & escalation"
+      "items": "Wireshark packet analysis, Digital forensics, FTK Imager, FTK Registry Viewer, VMware virtual labs, Identity & access management, MFA & account security, Role-based access control, Privacy & data protection, Incident handling & escalation"
     },
     {
       "short": "AI & ML",
@@ -75,7 +75,7 @@ window.PORTFOLIO_DATA = {
     {
       "short": "Network",
       "group": "Networking",
-      "items": "LAN & Wi-Fi troubleshooting, DNS, DHCP, Shared printers, Network drives"
+      "items": "Cisco Packet Tracer, Wireshark, Network design & simulation, LAN & Wi-Fi troubleshooting, DNS, DHCP, Shared printers, Network drives"
     },
     {
       "short": "Microsoft",
